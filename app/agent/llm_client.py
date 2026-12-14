@@ -175,7 +175,7 @@ class OpenAICompatLLM:
         sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
     ) -> None:
         self.settings = s = settings or get_settings()
-        self.provider = s.llm_provider
+        self.provider: str = s.llm_provider
         # The SDK's own retries are off: we own retry policy so we can fail safe.
         self.client = client or openai.AsyncOpenAI(
             base_url=s.llm_base_url,

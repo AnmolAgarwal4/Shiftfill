@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from collections.abc import Sequence
+from datetime import datetime
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -87,9 +88,10 @@ async def load_schedules(
     if caregiver_ids is not None:
         q = q.where(Visit.caregiver_id.in_(caregiver_ids))
 
-    busy: dict[int, list[tuple]] = defaultdict(list)
+    busy: dict[int, list[tuple[datetime, datetime]]] = defaultdict(list)
     hours: dict[int, float] = defaultdict(float)
     for cg_id, start, end in (await session.execute(q)).all():
+        assert cg_id is not None  # filtered in the query
         if overlaps(visit.start_at, visit.end_at, start, end):
             busy[cg_id].append((start, end))
         # Count the part of each visit that falls inside the overtime week.
