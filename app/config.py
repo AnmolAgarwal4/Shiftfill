@@ -23,6 +23,9 @@ class Settings(BaseSettings):
     llm_timeout_seconds: float = 60.0
     llm_cache_evals: bool = True
     llm_cache_dir: str = "evals/.cache"
+    # Free tiers cost $0. Set these to a paid model's price to see what it *would* cost.
+    llm_price_in_per_mtok: float = 0.0
+    llm_price_out_per_mtok: float = 0.0
 
     sms_mode: Literal["MOCK", "TWILIO"] = "MOCK"
     twilio_account_sid: str = ""
