@@ -147,8 +147,9 @@ async def confirm_incident(
     session: AsyncSession, deps: Deps, incident_id: int, visit_id: int
 ) -> Incident:
     inc = await _lock_incident(session, incident_id)
-    if inc.status != IS.NEEDS_CONFIRMATION:
-        raise WorkflowError(f"incident is {inc.status}, not NEEDS_CONFIRMATION")
+    manual_takeover = inc.status == IS.ESCALATED and inc.visit_id is None
+    if inc.status != IS.NEEDS_CONFIRMATION and not manual_takeover:
+        raise WorkflowError(f"incident is {inc.status}; nothing to confirm")
     visit = await session.get(Visit, visit_id)
     if visit is None:
         raise WorkflowError("visit not found")

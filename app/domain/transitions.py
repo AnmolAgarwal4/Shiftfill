@@ -38,7 +38,8 @@ INCIDENT_TRANSITIONS: dict[IncidentStatus, frozenset[IncidentStatus]] = {
     IS.AWAITING_APPROVAL: frozenset({IS.OFFERING, IS.ESCALATED, IS.FILLED}),
     IS.OFFERING: frozenset({IS.FILLED, IS.SEARCHING, IS.EXHAUSTED, IS.ESCALATED}),
     IS.EXHAUSTED: frozenset({IS.ESCALATED, IS.FILLED}),
-    IS.ESCALATED: frozenset({IS.FILLED}),
+    # SEARCHING: the coordinator takes over an escalation (e.g. model down) by picking the visit.
+    IS.ESCALATED: frozenset({IS.FILLED, IS.SEARCHING}),
     IS.FILLED: frozenset(),
 }
 
@@ -101,6 +102,8 @@ def incident_start_search(inc: Incident, visit_id: int | None = None) -> Inciden
     target = visit_id if visit_id is not None else inc.visit_id
     if target is None:
         raise IllegalTransition("incident", inc.id, str(inc.status), "SEARCHING (no visit)")
+    if inc.status == IS.ESCALATED:
+        inc.escalation_reason = None  # a human took over; the timeline keeps the history
     _incident(inc, IS.SEARCHING)
     inc.visit_id = target
     return inc

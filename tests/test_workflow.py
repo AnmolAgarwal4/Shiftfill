@@ -193,6 +193,12 @@ async def test_llm_down_escalates(session, clock):
     await session.refresh(inc)
     assert (inc.status, inc.escalation_reason) == (IS.ESCALATED, "LLM_UNAVAILABLE")
 
+    # The coordinator can still take over by picking the visit by hand.
+    deps.llm = FakeLLM(responder=smart_responder())
+    visit_id = (await session.scalars(select(Visit.id).order_by(Visit.id))).first()
+    await wf.confirm_incident(session, deps, inc.id, visit_id)
+    assert (await fresh(session, Incident, inc.id)).status == IS.AWAITING_APPROVAL
+
 
 async def test_parser_garbage_goes_to_human(session, clock):
     await world(session)
