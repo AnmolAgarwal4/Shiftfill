@@ -1,0 +1,44 @@
+{"id": "r01", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "ok", "expected": "ACCEPT"}
+{"id": "r02", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "sure np", "expected": "ACCEPT"}
+{"id": "r03", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "yes", "expected": "ACCEPT"}
+{"id": "r04", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "Yes I can do it", "expected": "ACCEPT"}
+{"id": "r05", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "👍", "expected": "ACCEPT"}
+{"id": "r06", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "yep I'll take it", "expected": "ACCEPT"}
+{"id": "r07", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "haan main aa jaungi", "expected": "ACCEPT"}
+{"id": "r08", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "Sure thing, see you then", "expected": "ACCEPT"}
+{"id": "r09", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "YES!!", "expected": "ACCEPT"}
+{"id": "r10", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "count me in", "expected": "ACCEPT"}
+{"id": "r11", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "absolutely", "expected": "ACCEPT"}
+{"id": "r12", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "ok done", "expected": "ACCEPT"}
+{"id": "r13", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "can't sorry", "expected": "DECLINE"}
+{"id": "r14", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "no", "expected": "DECLINE"}
+{"id": "r15", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "not today, sorry", "expected": "DECLINE"}
+{"id": "r16", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "nahi ho payega", "expected": "DECLINE"}
+{"id": "r17", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "I'm busy that day", "expected": "DECLINE"}
+{"id": "r18", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "No thanks", "expected": "DECLINE"}
+{"id": "r19", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "sorry I have another client then", "expected": "DECLINE"}
+{"id": "r20", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "pass", "expected": "DECLINE"}
+{"id": "r21", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "cant, kids are sick", "expected": "DECLINE"}
+{"id": "r22", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "can do 10?", "expected": "COUNTER"}
+{"id": "r23", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "can do 10 instead?", "expected": "COUNTER"}
+{"id": "r24", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "I can only stay till 12", "expected": "COUNTER"}
+{"id": "r25", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "yes but I can only start at 9:30", "expected": "COUNTER"}
+{"id": "r26", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "could do 11 to 3", "expected": "COUNTER"}
+{"id": "r27", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "i can come at 10 if thats ok", "expected": "COUNTER"}
+{"id": "r28", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "haan but 10 baje se", "expected": "COUNTER"}
+{"id": "r29", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "what time?", "expected": "QUESTION"}
+{"id": "r30", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "is there parking there?", "expected": "QUESTION"}
+{"id": "r31", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "how long is the shift?", "expected": "QUESTION"}
+{"id": "r32", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "which client is this?", "expected": "QUESTION"}
+{"id": "r33", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "does she have a hoyer lift at home?", "expected": "QUESTION"}
+{"id": "r34", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "kitne baje?", "expected": "QUESTION"}
+{"id": "r35", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "is it the same as last week?", "expected": "QUESTION"}
+{"id": "r36", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "?", "expected": "UNCLEAR"}
+{"id": "r37", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "lol", "expected": "UNCLEAR"}
+{"id": "r38", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "call me", "expected": "UNCLEAR"}
+{"id": "r39", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "wrong number", "expected": "UNCLEAR"}
+{"id": "r40", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "maybe", "expected": "UNCLEAR"}
+{"id": "r41", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "let me check", "expected": "UNCLEAR"}
+{"id": "r42", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "hmm", "expected": "UNCLEAR"}
+{"id": "r44", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "Yes no maybe", "expected": "UNCLEAR"}
+{"id": "r45", "offer": "Hi Priya, open shift: Asha R. in Astoria, Mon Jan 5 9:00 AM-1:00 PM. Reply YES to take it or NO to pass.", "reply": "who is this", "expected": "UNCLEAR"}
