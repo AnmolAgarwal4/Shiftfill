@@ -137,3 +137,9 @@ async def test_unreadable_twice_is_unclear_never_accept():
 async def test_llm_down_is_unclear():
     c = await classify_reply(FakeLLM({"classifier": [unavailable()]}), "offer", "sounds good")
     assert c.intent == Intent.UNCLEAR
+
+
+async def test_skip_llm_goes_straight_to_template():
+    llm = FakeLLM({})
+    out = await draft_offer(llm, INP, skip_llm=True)
+    assert out.used_fallback and llm.calls == []

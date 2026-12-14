@@ -233,9 +233,14 @@ async def search_and_draft(session: AsyncSession, deps: Deps, incident_id: int) 
     visit = await session.get_one(Visit, inc.visit_id)
     client = await session.get_one(Client, visit.client_id)
     batch_no = inc.current_batch + 1
+    llm_down = False
     for i, cand in enumerate(batch_candidates):
         cg = await session.get_one(Caregiver, cand.caregiver_id)
-        draft = await draft_offer(deps.llm, draft_input(visit, client, cg, s), sink)
+        draft = await draft_offer(
+            deps.llm, draft_input(visit, client, cg, s), sink, skip_llm=llm_down
+        )
+        # Circuit breaker: if the model is down, don't make every draft wait out retries.
+        llm_down = llm_down or any(p.startswith("llm_unavailable") for p in draft.problems)
         session.add(
             Offer(
                 incident_id=inc.id,

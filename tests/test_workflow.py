@@ -379,3 +379,23 @@ async def test_no_show_monitor(session, clock):
     assert visit.status == VisitStatus.OPEN
     # Note: the parser LLM was never called for a no-show.
     assert all(c["task"] != "parser" for c in deps.llm.calls)  # type: ignore[attr-defined]
+
+
+async def test_llm_down_during_drafting_uses_template_once(session, clock):
+    """Only the first draft waits on the dead model; the rest skip straight to template."""
+    await world(session)
+    good = FakeLLM(responder=smart_responder())
+
+    class DraftsDown(FakeLLM):
+        async def chat(self, **kw):
+            if kw["task"] == "drafter":
+                self.calls.append(kw)
+                raise unavailable()
+            return await good.chat(**kw)
+
+    llm = DraftsDown()
+    deps = make_deps(clock, llm=llm)
+    inc = await wf.create_incident_from_text(session, deps, "cant make mrs rao")
+    offers = await offers_of(session, inc.id)
+    assert len(offers) == 2 and all("Reply YES" in o.draft_text for o in offers)
+    assert len(llm.calls) == 1

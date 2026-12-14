@@ -69,7 +69,16 @@ def template(inp: DraftInput) -> str:
     return text
 
 
-async def draft_offer(llm: LLM, inp: DraftInput, sink: EventSink | None = None) -> DraftOutcome:
+async def draft_offer(
+    llm: LLM, inp: DraftInput, sink: EventSink | None = None, *, skip_llm: bool = False
+) -> DraftOutcome:
+    """Draft one SMS. skip_llm: the model already failed in this batch, use the template."""
+    if skip_llm:
+        fallback = template(inp)
+        await emit(sink, "draft:template_llm_down", output={"text": fallback})
+        return DraftOutcome(
+            text=fallback, used_fallback=True, attempts=0, problems=["llm_unavailable"]
+        )
     facts = (
         f"Caregiver first name: {inp.caregiver_first_name}\n"
         f"Client: {inp.client_short_name}\n"
