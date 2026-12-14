@@ -1,0 +1,57 @@
+# Render Blueprint: API (web service) + worker. Postgres on Neon, Redis on Upstash
+# (set DATABASE_URL / REDIS_URL in the dashboard). Check current free-tier limits:
+# Render background workers are a paid instance type; Railway can run both for free credits.
+services:
+  - type: web
+    name: shiftfill-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL        # postgresql+asyncpg://USER:PASS@HOST/DB?ssl=require (Neon)
+        sync: false
+      - key: REDIS_URL           # rediss://default:PASS@HOST:6379 (Upstash)
+        sync: false
+      - key: LLM_PROVIDER
+        value: groq
+      - key: LLM_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL_PARSER
+        value: openai/gpt-oss-120b
+      - key: LLM_MODEL_CLASSIFIER
+        value: openai/gpt-oss-20b
+      - key: LLM_MODEL_DRAFTER
+        value: qwen/qwen3.8-27b
+      - key: SMS_MODE
+        value: MOCK
+      - key: PUBLIC_BASE_URL     # the API's public URL (Twilio signs this)
+        sync: false
+      - key: CORS_ORIGINS        # your Vercel URL
+        sync: false
+
+  - type: worker
+    name: shiftfill-worker
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerCommand: arq app.worker.settings.WorkerSettings
+    envVars:
+      - fromService: {type: web, name: shiftfill-api, envVarKey: DATABASE_URL}
+        key: DATABASE_URL
+      - fromService: {type: web, name: shiftfill-api, envVarKey: REDIS_URL}
+        key: REDIS_URL
+      - fromService: {type: web, name: shiftfill-api, envVarKey: LLM_API_KEY}
+        key: LLM_API_KEY
+      - key: LLM_PROVIDER
+        value: groq
+      - key: LLM_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: LLM_MODEL_PARSER
+        value: openai/gpt-oss-120b
+      - key: LLM_MODEL_CLASSIFIER
+        value: openai/gpt-oss-20b
+      - key: LLM_MODEL_DRAFTER
+        value: qwen/qwen3.8-27b
+      - key: SMS_MODE
+        value: MOCK
