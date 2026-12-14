@@ -10,3 +10,4 @@ evals/.cache/
 web/node_modules/
 web/.next/
 web/next-env.d.ts
+*.egg-info/

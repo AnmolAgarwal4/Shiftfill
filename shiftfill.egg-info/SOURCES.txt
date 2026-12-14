@@ -1,6 +1,0 @@
-pyproject.toml
-shiftfill.egg-info/PKG-INFO
-shiftfill.egg-info/SOURCES.txt
-shiftfill.egg-info/dependency_links.txt
-shiftfill.egg-info/requires.txt
-shiftfill.egg-info/top_level.txt
