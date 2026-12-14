@@ -1,0 +1,52 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: shiftfill
+      POSTGRES_PASSWORD: shiftfill
+      POSTGRES_DB: shiftfill
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./scripts/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shiftfill"]
+      interval: 2s
+      retries: 30
+
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
+
+  api:
+    build: .
+    env_file: [.env.example, {path: .env, required: false}]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://shiftfill:shiftfill@postgres:5432/shiftfill
+      TEST_DATABASE_URL: postgresql+asyncpg://shiftfill:shiftfill@postgres:5432/shiftfill_test
+      REDIS_URL: redis://redis:6379/0
+      # Ollama running on your laptop, reachable from inside Docker:
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://host.docker.internal:11434/v1}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["8000:8000"]
+    volumes: [".:/app"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_started}
+
+  worker:
+    build: .
+    command: arq app.worker.settings.WorkerSettings
+    env_file: [.env.example, {path: .env, required: false}]
+    environment:
+      DATABASE_URL: postgresql+asyncpg://shiftfill:shiftfill@postgres:5432/shiftfill
+      REDIS_URL: redis://redis:6379/0
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://host.docker.internal:11434/v1}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes: [".:/app"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_started}
+
+volumes:
+  pgdata:
